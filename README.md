@@ -22,16 +22,16 @@ python -m pip install -r requirements.txt
 
 ```bash
 # 1. See what the script detects (writes nothing)
-python spliter.py book.pdf --list
+python splitter.py book.pdf --list
 
 # 2. Split everything
-python spliter.py book.pdf
+python splitter.py book.pdf
 
 # 3. Only chapters 2 to 4, with a different label
-python spliter.py book.pdf --label Chapter --from 2 --to 4
+python splitter.py book.pdf --label Chapter --from 2 --to 4
 
 # PDF files only, no images
-python spliter.py book.pdf --no-images
+python splitter.py book.pdf --no-images
 ```
 
 Output:
@@ -62,8 +62,8 @@ If your PDF uses a different format, pass your own regular expressions. Each mus
 contain exactly one capture group: the section number.
 
 ```bash
-python spliter.py book.pdf --footer-regex "Unit\s+(\d+)\s*\|\s*Page"
-python spliter.py book.pdf --header-regex "^\s*CHAPTER\s+(\d+)"
+python splitter.py book.pdf --footer-regex "Unit\s+(\d+)\s*\|\s*Page"
+python splitter.py book.pdf --header-regex "^\s*CHAPTER\s+(\d+)"
 ```
 
 ## Options
@@ -92,3 +92,7 @@ Only process documents you have the right to use. Avoid committing copyrighted d
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Development
+
+Run `python -m unittest -v` to test PDF output and command-line validation. The original `spliter.py` command remains available for compatibility.
