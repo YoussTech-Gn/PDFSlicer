@@ -1,4 +1,4 @@
-# pdf-section-splitter
+# PDFSlicer
 
 Split a long, text-based PDF into separate sections (lessons, chapters, units...) by
 reading the section number printed on each page. Each section is saved as its own PDF
@@ -22,16 +22,16 @@ python -m pip install -r requirements.txt
 
 ```bash
 # 1. See what the script detects (writes nothing)
-python split_pdf_sections.py book.pdf --list
+python spliter.py book.pdf --list
 
 # 2. Split everything
-python split_pdf_sections.py book.pdf
+python spliter.py book.pdf
 
 # 3. Only chapters 2 to 4, with a different label
-python split_pdf_sections.py book.pdf --label Chapter --from 2 --to 4
+python spliter.py book.pdf --label Chapter --from 2 --to 4
 
 # PDF files only, no images
-python split_pdf_sections.py book.pdf --no-images
+python spliter.py book.pdf --no-images
 ```
 
 Output:
@@ -62,8 +62,8 @@ If your PDF uses a different format, pass your own regular expressions. Each mus
 contain exactly one capture group: the section number.
 
 ```bash
-python split_pdf_sections.py book.pdf --footer-regex "Unit\s+(\d+)\s*\|\s*Page"
-python split_pdf_sections.py book.pdf --header-regex "^\s*CHAPTER\s+(\d+)"
+python spliter.py book.pdf --footer-regex "Unit\s+(\d+)\s*\|\s*Page"
+python spliter.py book.pdf --header-regex "^\s*CHAPTER\s+(\d+)"
 ```
 
 ## Options
@@ -87,8 +87,7 @@ python split_pdf_sections.py book.pdf --header-regex "^\s*CHAPTER\s+(\d+)"
 
 ## A note on copyrighted material
 
-Only process documents you have the right to use. This repository ignores `*.pdf`
-files by default so you do not commit books by accident.
+Only process documents you have the right to use. Avoid committing copyrighted documents to the repository.
 
 ## License
 
